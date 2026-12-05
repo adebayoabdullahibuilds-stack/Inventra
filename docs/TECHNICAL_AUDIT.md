@@ -1,6 +1,6 @@
 # Inventra Technical Audit
 
-**Updated:** 2026-12-05, Phase 2
+**Updated:** 2026-12-05, Phase 3 mobile dashboard extension
 **Repository:** adebayoabdullahibuilds-stack/Inventra
 **Initial baseline:** `9aefe2e`
 
@@ -26,6 +26,8 @@ At the initial audit, only `.gitignore` and `README.md` were tracked. There was 
 | Repositories | Partial foundation | Category/product create and product lookup |
 | Service boundary | Demonstrated | `CatalogService`, protocol-based repositories |
 | PySide6 UI | Implemented shell | Main window, navigation, dashboard, placeholders, and reusable widgets |
+| Mobile PWA | Implemented foundation | Responsive read-only dashboard; API data is not cached |
+| Development API | Implemented foundation | Token-protected dashboard endpoint; loopback by default |
 | Purchase/sales workflows | Not implemented | Schema only for purchase-order storage |
 | Stock workflows | Not implemented | Immutable movement ledger schema only |
 | Valuation/reporting | Not implemented | Requirements remain outstanding |
@@ -43,13 +45,17 @@ At the initial audit, only `.gitignore` and `README.md` were tracked. There was 
 - The database has no stock balance table and no artificial stock seed.
 - No service currently posts purchases, sales, or inventory movements. The atomic relationship between a future posted operation and its movement must be implemented in that workflow.
 - Currency exponent/rounding and quantity-unit policy are provisional and require approval before accounting/stock workflows.
+- The local API is not a shared production backend. LAN access requires explicit HTTPS, bearer token, and exact CORS configuration.
+- The PWA caches static shell assets only. It cannot show inventory data offline and offers no mutation workflow.
 
 See [DATABASE_DESIGN.md](DATABASE_DESIGN.md) for exact schema and open decisions.
 
 ## Dependencies and environment
 
 - Runtime manifest: `PySide6==6.12.0`.
-- Development manifest: runtime requirements plus `pytest==9.2.0`.
+- Optional local API manifest: `requirements-web.txt` (FastAPI/Uvicorn).
+- Development manifest: runtime and API requirements plus pytest/HTTPX.
+- PWA dependencies and exact resolved versions: `web/package-lock.json`.
 - Persistence uses stdlib `sqlite3`; no ORM or migration package is required.
 - Python 3.12 is the documented baseline.
 - `.env` is not used. `INVENTRA_DATA_DIR` is optional and is read from the process environment.
@@ -65,11 +71,12 @@ Dependency versions are pinned to versions installed in the inspected environmen
 5. Currency minor-unit exponent and display rounding need product approval.
 6. Purchase order schema lacks receiving details/workflow; no purchase service exists.
 7. Inventory movement ledger has no posting service, balance projection, or audit actor.
-8. No CI, static typing/linting, packaging, installer, or Windows release smoke tests exist.
-9. Requirements are pinned but not hash-locked; deployment-level reproducibility remains to be established.
+8. No CI, linting, packaging, installer, or Windows release smoke tests exist.
+9. There is no production deployment model, account-based authentication, authorization, or multi-device synchronization.
+10. Requirements are pinned but not hash-locked; deployment-level reproducibility remains to be established.
 
 ## Verification
 
-The test suite covers initialization/schema, foreign-key enforcement, duplicate SKU prevention, repository/service operations, commit, rollback, migration failure rollback, migration idempotence, movement integrity, persistence after reopen, dashboard snapshots, and main-window navigation. The final worktree passes all 18 tests.
+The test suite covers initialization/schema, foreign-key enforcement, duplicate SKU prevention, repository/service operations, commit, rollback, migration failure rollback, migration idempotence, movement integrity, persistence after reopen, dashboard snapshots, main-window navigation, and API authentication/response behavior.
 
 The app must be initialized only against a fresh or approved application data path during tests. Integration tests use pytest temporary directories, not user data.

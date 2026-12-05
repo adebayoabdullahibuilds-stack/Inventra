@@ -1,7 +1,7 @@
 # Inventra Progress
 
 **Last updated:** 2026-12-05
-**Current phase:** Phase 3 complete; awaiting approval before Phase 4
+**Current phase:** Phase 3 desktop/mobile viewing foundation; core business workflows remain planned
 
 ## Phase 2 completed
 
@@ -28,6 +28,9 @@
 | Inventory movement ledger | Schema only; immutable records |
 | Stock balance and posting workflow | Not implemented |
 | PySide6 windows/screens/navigation | Implemented shell; master modules remain placeholders |
+| Mobile dashboard | Read-only responsive PWA connected through a local development API |
+| Mobile offline data | Not supported; static PWA shell only |
+| Development/hosting | Local development only; no production hosting |
 | Sales, valuation, reporting | Not implemented |
 | Backup/restore and installer | Not implemented |
 
@@ -36,7 +39,9 @@ No pre-existing application behavior was migrated. No sample records or stock ba
 ## Verification status
 
 - Fresh virtual environment installed `requirements-dev.txt` successfully.
-- `python -m pytest -q`: 18 passed.
+- `python -m pytest`: 22 passed.
+- `npm.cmd run build` in `web/`: TypeScript check and PWA production build passed.
+- `npm.cmd audit --omit=dev` in `web/`: no production dependency vulnerabilities reported.
 - `python -m inventra` initialized a database in a unique temporary data directory.
 - Verified schema version 1 and all six requested tables.
 - `git diff --check` and Python compile check passed.
@@ -64,3 +69,12 @@ Phase 3 is implemented. Do not begin Phase 4 until this release is approved.
 - Added database-backed dashboard metrics and movement history.
 - Kept low-stock and inventory valuation explicitly unavailable because the Phase 2 schema has no reorder levels or stock valuation workflow.
 - Added unit coverage for dashboard snapshots and every navigation route.
+
+## Mobile, offline, and development extension
+
+- Added a responsive React/TypeScript PWA dashboard for read-only mobile viewing.
+- Added an authenticated dashboard API over the existing application service and SQLite repository.
+- API binds to loopback by default; network binding requires a strong token, TLS, and exact CORS origins.
+- Desktop remains usable offline with its local SQLite database.
+- The PWA caches its static shell only. Inventory responses are not cached and mobile requests require a connection to the API host.
+- Development and same-network HTTPS setup are documented. Public/production hosting, multi-user accounts, and synchronization remain out of scope.

@@ -6,7 +6,8 @@
 - Tagline: Smarter Inventory. Better Business.
 - Direction: Forest
 - Platform: Windows desktop
-- Framework: PySide6
+- Desktop framework: PySide6
+- Mobile viewing: React/TypeScript PWA
 
 The interface is clean and professional. It avoids decorative gradients, glowing effects, and
 excessive shadows.
@@ -66,3 +67,13 @@ Every future module should remain a separate page implementation registered in `
 The overview reads real database counts and movement ledger totals. Low-stock status and
 inventory valuation remain explicitly unavailable because reorder levels and valuation policy
 are not implemented in the schema. Empty database states never receive fabricated values.
+
+## Mobile dashboard
+
+The mobile PWA uses the same Forest palette and displays a responsive, read-only dashboard.
+It requests data from the development API and clearly reports disconnected, offline, and empty
+states. Mobile controls do not write inventory data. The PWA shell is cached for app launch, but
+API responses are not cached; dashboard data is unavailable when the API cannot be reached.
+
+See [LOCAL_DEVELOPMENT_AND_MOBILE.md](LOCAL_DEVELOPMENT_AND_MOBILE.md) for running and viewing
+the PWA from a phone.

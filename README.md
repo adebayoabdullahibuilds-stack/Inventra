@@ -3,9 +3,10 @@
 **Smarter Inventory. Better Business.**
 
 Inventra is a Windows desktop inventory management system built with Python, PySide6, and SQLite.
-Phase 3 provides the desktop application shell: a persistent Forest-themed sidebar and top bar,
-central page navigation, reusable widgets, and a database-backed overview dashboard. Master-data
-and transaction modules that have not yet been implemented remain clearly marked as placeholders.
+It includes a desktop application shell, a database-backed dashboard, and a responsive read-only
+mobile PWA for local development. The mobile dashboard reads through a token-protected API; it
+does not write or cache inventory data. Master-data and transaction modules that have not yet
+been implemented remain clearly marked as placeholders.
 
 ## Project documentation
 
@@ -17,6 +18,7 @@ and transaction modules that have not yet been implemented remain clearly marked
 - [Progress](docs/PROGRESS.md)
 - [Development standards](docs/DEVELOPMENT_STANDARDS.md)
 - [Database design](docs/DATABASE_DESIGN.md)
+- [Mobile, offline, local development and hosting](docs/LOCAL_DEVELOPMENT_AND_MOBILE.md)
 
 ## Setup
 
@@ -52,3 +54,11 @@ python -m inventra
 The database and log are stored under `%LOCALAPPDATA%\Inventra\`. The current foundation does not
 create sample inventory data. Use `INVENTRA_DATA_DIR` to select an alternate data directory for
 development or testing. No `.env` file is required.
+
+## Local mobile dashboard development
+
+The mobile PWA and local read-only API are separate development processes. Install the optional
+web API dependencies with `python -m pip install -r requirements-web.txt`. The complete Windows
+local development and same-network mobile setup, including HTTPS requirements, is in
+[LOCAL_DEVELOPMENT_AND_MOBILE.md](docs/LOCAL_DEVELOPMENT_AND_MOBILE.md). The API binds only to
+loopback by default; do not expose the development server as a production service.

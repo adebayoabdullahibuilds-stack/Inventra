@@ -13,6 +13,10 @@ Status labels:
 |---|---|---|
 | Project foundation | Implemented | Package, entry point, configuration, logging, pinned requirements |
 | Application shell | Implemented | PySide6 window, Forest theme, sidebar, top bar, and stacked navigation |
+| Mobile dashboard | Implemented foundation | Responsive read-only PWA over a token-protected local API |
+| Desktop offline use | Implemented | Desktop continues using its local SQLite database |
+| Mobile offline data | Not implemented | PWA shell may load offline; inventory data is never cached |
+| Development hosting | Local only | API and PWA have documented local/same-network development setup; no production host |
 | Products | Foundation | Schema, service boundary, repository create/read; no screens or full CRUD |
 | Categories | Foundation | Schema and repository create; no screens or full CRUD |
 | Suppliers | Foundation | Schema only; no repository or UI |

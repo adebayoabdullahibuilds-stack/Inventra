@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import secrets
 from collections.abc import Sequence
-from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -62,10 +61,7 @@ def create_app(
     )
 
     def authorize(
-        credentials: Annotated[
-            HTTPAuthorizationCredentials | None,
-            Depends(bearer),
-        ],
+        credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
     ) -> None:
         if (
             credentials is None

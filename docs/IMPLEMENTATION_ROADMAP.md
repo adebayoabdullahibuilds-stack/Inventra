@@ -56,7 +56,8 @@ This roadmap is limited to verified project state and proposes an implementation
 
 ## Phase 3: Core master data
 
-**Shell status:** The Phase 3 desktop shell, navigation, reusable widgets, and database-backed dashboard are implemented.
+**Shell status:** The desktop shell, navigation, reusable widgets, database-backed dashboard, and
+local-development read-only mobile PWA are implemented. The mobile PWA is not a production client.
 
 ### Work
 

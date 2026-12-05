@@ -2,42 +2,47 @@
 
 ## Principles
 
-Inventra uses a small layered architecture for a local Windows desktop application. It avoids an unnecessary web service and ORM; SQLite access currently uses Python's standard library.
+Inventra currently uses a local Windows desktop application and SQLite. A separate, read-only
+development API and React PWA provide mobile dashboard viewing; they do not turn the local SQLite
+file into shared multi-user storage.
 
 ## Implemented structure
 
 ```text
 Inventra/
 |-- requirements.txt
+|-- requirements-web.txt
 |-- requirements-dev.txt
 |-- README.md
 |-- docs/
 |-- inventra/
 |   |-- __main__.py
 |   |-- app/                  # startup and dependency wiring
+|   |-- api/                  # token-protected, read-only development API
 |   |-- config/               # stable application-data paths
 |   |-- domain/               # initial entities and domain errors
 |   |-- application/          # service boundary and repository protocols
 |   |-- infrastructure/
 |   |   |-- database/         # SQLite manager and SQL migrations
 |   |   `-- repositories/     # SQLite repository adapters
-|   `-- presentation/         # reserved PySide6 windows/pages/widgets
+|   `-- presentation/         # PySide6 windows/pages/widgets
+|-- web/                      # responsive React TypeScript PWA dashboard
 `-- tests/
     |-- unit/
     `-- integration/
 ```
 
-The presentation package includes the implemented PySide6 application shell and database-backed dashboard.
-Master-data and transaction screens beyond the overview remain clearly marked as placeholders.
+The presentation package includes the implemented PySide6 application shell and database-backed
+dashboard. The PWA currently provides a read-only mobile dashboard. Master-data and transaction
+screens remain clearly marked as placeholders.
 
 ## Layers and dependencies
 
 ### Presentation
 
-Reserved for PySide6 windows, pages, widgets, dialogs, resources, and the centralized Forest theme.
-UI modules call application services rather than SQLite directly. Phase 3 implements a persistent
-sidebar/top bar shell and a `QStackedWidget` navigation mechanism. Page implementations remain
-separate and placeholder modules are clearly identified.
+PySide6 windows, pages, widgets, dialogs, resources, and the centralized Forest theme. Desktop UI
+modules call application services rather than SQLite directly. The React PWA calls the read-only
+dashboard API and has no direct database access or mutation controls.
 
 ### Application
 
@@ -70,8 +75,21 @@ PySide6 presentation
   -> SQLite
 ```
 
-The current startup path is `inventra.__main__ -> app.main -> app.bootstrap -> DatabaseManager.initialize`.
-No UI exists and no database handle is exposed to presentation code.
+The desktop startup path is
+`inventra.__main__ -> app.main -> app.bootstrap -> DatabaseManager.initialize`. The API startup
+path is `inventra.api -> bootstrap -> SqliteDashboardRepository -> DashboardService`. The API
+returns the same service snapshot used by the desktop dashboard.
+
+```text
+React PWA
+  -> HTTPS/HTTP local development API (Bearer token, read-only)
+  -> DashboardService
+  -> DashboardRepository
+  -> SQLite
+```
+
+The API defaults to `127.0.0.1`. Binding to a non-loopback interface requires a strong development
+token, TLS certificate/key, and exact allowed CORS origins.
 
 ## Persistence and transaction policy
 
@@ -87,29 +105,34 @@ See [DATABASE_DESIGN.md](DATABASE_DESIGN.md) for table fields, numeric represent
 
 ## Error handling and logging
 
-Database initialization and migration failures are logged and surfaced. Repository constraint failures are translated to explicit domain/persistence errors. The application uses Python's standard logging and a rotating file under the application data directory. UI-facing error presentation will be defined with the future UI.
+Database initialization and migration failures are logged and surfaced. Repository constraint failures are translated to explicit domain/persistence errors. The application uses Python's standard logging and a rotating file under the application data directory. The PWA displays API connectivity and authorization failures without fabricated data.
 
-## Future hybrid architecture
+## Hybrid architecture readiness
 
-The implemented desktop foundation is prepared for later API-backed clients:
+Implemented now:
 
-1. **Desktop client:** PySide6 remains the local presentation shell. Application services are UI-independent and repository-backed.
-2. **Central backend:** A future FastAPI service will own shared business rules, authentication, authorization, validation, and transaction workflows.
-3. **Database:** SQLite remains the current local database. A future PostgreSQL deployment will support shared, multi-user inventory data.
-4. **Web and mobile clients:** A later React TypeScript PWA may serve browser and installable mobile experiences.
-5. **Browser access:** React will communicate with the future API and not read the desktop SQLite file directly.
-6. **Mobile installation:** The PWA may support stock lookup and approved inventory workflows after synchronization and authentication are defined.
-7. **Synchronization:** The future design requires central records, audit-friendly immutable movements, conflict detection, and transaction-safe API operations.
-8. **SQLite migration:** Stable domain identifiers and repository protocols allow repository adapters to move to an API while preserving application service contracts.
-9. **Security:** The future backend must define users, roles, permissions, credential handling, and API authorization.
-10. **API boundaries:** Proposed boundaries include catalog, supplier, inventory movement, purchasing, sales, reporting, and configuration operations.
+- The desktop remains an offline-capable single-machine SQLite client.
+- The local development API exposes only a read-only dashboard snapshot protected by a bearer token.
+- The responsive PWA can be installed from a secure origin and caches its static application shell; dashboard requests are network-only.
+- PWA, API, and SQLite integration is for local development and same-network previews only.
 
-No FastAPI, React PWA, native mobile application, synchronization service, or remote database is implemented in Phase 3.
+Still planned:
+
+- Central FastAPI business services and API authentication/authorization with user and role management.
+- PostgreSQL as the shared database, migration strategy, backups, monitoring, and production hosting.
+- Mobile writes, offline data storage, conflict resolution, and synchronization.
+- Product/supplier workflows, purchase/sales modules, and inventory posting through approved application services.
+
+The development bearer token is not a user account system. Never expose the development API publicly
+or use it as a production hosting model. See
+[LOCAL_DEVELOPMENT_AND_MOBILE.md](LOCAL_DEVELOPMENT_AND_MOBILE.md).
 
 ## Dependencies
 
-- Runtime: PySide6, pinned in `requirements.txt`; the Phase 3 application shell is implemented.
+- Desktop runtime: PySide6, pinned in `requirements.txt`.
+- Optional local API: FastAPI and Uvicorn, pinned in `requirements-web.txt`.
+- PWA development: React, TypeScript, Vite, and `vite-plugin-pwa`, locked in `web/package-lock.json`.
 - Persistence: Python standard-library `sqlite3`.
-- Development/testing: pytest, pinned in `requirements-dev.txt`.
+- Development/testing: pytest and HTTPX, pinned in `requirements-dev.txt`.
 
 The environment had SQLAlchemy installed during Phase 1, but the project does not use or depend on it.
