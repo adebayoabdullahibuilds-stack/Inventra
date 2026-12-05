@@ -27,7 +27,7 @@
 | Purchase order persistence | Schema only |
 | Inventory movement ledger | Schema only; immutable records |
 | Stock balance and posting workflow | Not implemented |
-| PySide6 windows/screens/navigation | Not implemented |
+| PySide6 windows/screens/navigation | Implemented shell; master modules remain placeholders |
 | Sales, valuation, reporting | Not implemented |
 | Backup/restore and installer | Not implemented |
 
@@ -36,7 +36,7 @@ No pre-existing application behavior was migrated. No sample records or stock ba
 ## Verification status
 
 - Fresh virtual environment installed `requirements-dev.txt` successfully.
-- `python -m pytest -q`: 15 passed.
+- `python -m pytest -q`: 18 passed.
 - `python -m inventra` initialized a database in a unique temporary data directory.
 - Verified schema version 1 and all six requested tables.
 - `git diff --check` and Python compile check passed.

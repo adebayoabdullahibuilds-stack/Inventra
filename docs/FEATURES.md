@@ -12,7 +12,7 @@ Status labels:
 | Module | Status | Verification |
 |---|---|---|
 | Project foundation | Implemented | Package, entry point, configuration, logging, pinned requirements |
-| Application shell | Foundation | CLI initializes database; no graphical window or navigation |
+| Application shell | Implemented | PySide6 window, Forest theme, sidebar, top bar, and stacked navigation |
 | Products | Foundation | Schema, service boundary, repository create/read; no screens or full CRUD |
 | Categories | Foundation | Schema and repository create; no screens or full CRUD |
 | Suppliers | Foundation | Schema only; no repository or UI |

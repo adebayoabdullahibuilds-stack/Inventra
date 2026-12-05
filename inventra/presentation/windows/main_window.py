@@ -20,7 +20,7 @@ from inventra.presentation.windows.top_bar import TopBar
 
 
 PAGE_TITLES = {
-    "overview": "Overview",
+    "overview": "Dashboard",
     "products": "Products",
     "categories": "Categories",
     "inventory": "Inventory",
@@ -62,6 +62,9 @@ class MainWindow(QMainWindow):
         self.sidebar.navigate.connect(self.navigate)
         self.top_bar.navigate_settings.connect(lambda: self.navigate("settings"))
         self.top_bar.search.textChanged.connect(self._global_search_changed)
+        self.top_bar.search.returnPressed.connect(
+            lambda: self._show_search_unavailable()
+        )
         self.top_bar.findChild(QWidget, "Notifications")
         notification_button = next(
             (widget for widget in self.top_bar.findChildren(QPushButton) if widget.text() == "Notifications"),
@@ -105,6 +108,12 @@ class MainWindow(QMainWindow):
     def _global_search_changed(self, text: str) -> None:
         # Global search is intentionally non-filtering until a search scope is approved.
         return
+
+    def _show_search_unavailable(self) -> None:
+        toast = Toast("Global search is not available in this phase", "information", self)
+        toast.resize(320, 58)
+        toast.move(self.width() - toast.width() - 24, 82)
+        toast.show()
 
     def _show_notifications(self) -> None:
         toast = Toast("No new notifications", "information", self)

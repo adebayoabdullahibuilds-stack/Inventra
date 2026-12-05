@@ -56,6 +56,8 @@ This roadmap is limited to verified project state and proposes an implementation
 
 ## Phase 3: Core master data
 
+**Shell status:** The Phase 3 desktop shell, navigation, reusable widgets, and database-backed dashboard are implemented.
+
 ### Work
 
 - Products and categories.

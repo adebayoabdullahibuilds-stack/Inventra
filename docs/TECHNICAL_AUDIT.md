@@ -25,7 +25,7 @@ At the initial audit, only `.gitignore` and `README.md` were tracked. There was 
 | Foreign keys | Enabled and tested | Per-connection pragma and violation test |
 | Repositories | Partial foundation | Category/product create and product lookup |
 | Service boundary | Demonstrated | `CatalogService`, protocol-based repositories |
-| PySide6 UI | Not implemented | No windows/screens or event loop |
+| PySide6 UI | Implemented shell | Main window, navigation, dashboard, placeholders, and reusable widgets |
 | Purchase/sales workflows | Not implemented | Schema only for purchase-order storage |
 | Stock workflows | Not implemented | Immutable movement ledger schema only |
 | Valuation/reporting | Not implemented | Requirements remain outstanding |
@@ -58,7 +58,7 @@ Dependency versions are pinned to versions installed in the inspected environmen
 
 ## Current weaknesses and risks
 
-1. There is no graphical interface; the entry point only initializes the database.
+1. Master-data and transaction workflows remain placeholders; no product, supplier, purchase, or sales CRUD UI exists.
 2. Repository coverage is limited to category and product creation and product lookup.
 3. Migration 0001 is the only migration; backup/restore and migration recovery policy are not implemented.
 4. Product-unit conversion and quantity precision of three decimal places need product approval.
@@ -70,6 +70,6 @@ Dependency versions are pinned to versions installed in the inspected environmen
 
 ## Verification
 
-The foundation test suite covers initialization/schema, foreign-key enforcement, duplicate SKU prevention, repository/service operations, commit, rollback, migration failure rollback, migration idempotence, movement integrity, and persistence after reopen. The final worktree passed all 15 tests.
+The test suite covers initialization/schema, foreign-key enforcement, duplicate SKU prevention, repository/service operations, commit, rollback, migration failure rollback, migration idempotence, movement integrity, persistence after reopen, dashboard snapshots, and main-window navigation. The final worktree passes all 18 tests.
 
 The app must be initialized only against a fresh or approved application data path during tests. Integration tests use pytest temporary directories, not user data.

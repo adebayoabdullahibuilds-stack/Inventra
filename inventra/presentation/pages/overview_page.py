@@ -21,7 +21,7 @@ LOGGER = logging.getLogger(__name__)
 class OverviewPage(PageFrame):
     def __init__(self, dashboard_service: DashboardService, parent: QWidget | None = None) -> None:
         super().__init__(
-            "Overview",
+            "Dashboard",
             "Live inventory overview and recent activity",
             parent,
         )

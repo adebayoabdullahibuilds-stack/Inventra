@@ -24,12 +24,19 @@ class TopBar(QWidget):
         layout = QHBoxLayout(self)
         layout.setContentsMargins(24, 10, 20, 10)
         layout.setSpacing(12)
-        self.title = QLabel("Overview")
+        self.title = QLabel("Dashboard")
         self.title.setStyleSheet(f"font-size:13pt; font-weight:700;")
         layout.addWidget(self.title)
+        self.breadcrumb = QLabel("Workspace / Dashboard")
+        self.breadcrumb.setStyleSheet(
+            f"color:{ForestTheme.SECONDARY_TEXT}; font-size:9pt;"
+        )
+        layout.addWidget(self.breadcrumb)
         layout.addStretch()
         self.search = SearchInput("Search Inventra")
         self.search.setMaximumWidth(280)
+        self.search.setToolTip("Global search is not implemented in this phase")
+        self.search.setPlaceholderText("Search (not available)")
         layout.addWidget(self.search)
         notification = QPushButton("Notifications")
         notification.setCursor(self.cursor())
@@ -55,3 +62,4 @@ class TopBar(QWidget):
 
     def set_title(self, title: str) -> None:
         self.title.setText(title)
+        self.breadcrumb.setText(f"Workspace / {title}")

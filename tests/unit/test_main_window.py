@@ -58,3 +58,17 @@ def test_main_window_has_supported_minimum_size(app):
     assert window.minimumHeight() >= 680
 
     window.close()
+
+
+def test_sidebar_can_collapse_and_expand(app):
+    window = MainWindow(DashboardService(EmptyDashboardRepository()))
+
+    assert not window.sidebar.is_collapsed()
+    window.sidebar.toggle()
+    assert window.sidebar.is_collapsed()
+    assert window.sidebar.width() == 72
+    window.sidebar.toggle()
+    assert not window.sidebar.is_collapsed()
+    assert window.sidebar.width() == 236
+
+    window.close()

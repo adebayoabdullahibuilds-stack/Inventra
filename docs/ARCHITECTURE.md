@@ -27,7 +27,8 @@ Inventra/
     `-- integration/
 ```
 
-The presentation packages are structural placeholders; no graphical interface has been implemented. `python -m inventra` initializes/migrates the database and exits.
+The presentation package includes the implemented PySide6 application shell and database-backed dashboard.
+Master-data and transaction screens beyond the overview remain clearly marked as placeholders.
 
 ## Layers and dependencies
 
@@ -61,7 +62,7 @@ Not implemented. Add it when reporting requirements are approved.
 ## Data flow
 
 ```text
-Future PySide6 UI
+PySide6 presentation
   -> application service
   -> repository protocol
   -> SQLite repository
@@ -88,9 +89,26 @@ See [DATABASE_DESIGN.md](DATABASE_DESIGN.md) for table fields, numeric represent
 
 Database initialization and migration failures are logged and surfaced. Repository constraint failures are translated to explicit domain/persistence errors. The application uses Python's standard logging and a rotating file under the application data directory. UI-facing error presentation will be defined with the future UI.
 
+## Future hybrid architecture
+
+The implemented desktop foundation is prepared for later API-backed clients:
+
+1. **Desktop client:** PySide6 remains the local presentation shell. Application services are UI-independent and repository-backed.
+2. **Central backend:** A future FastAPI service will own shared business rules, authentication, authorization, validation, and transaction workflows.
+3. **Database:** SQLite remains the current local database. A future PostgreSQL deployment will support shared, multi-user inventory data.
+4. **Web and mobile clients:** A later React TypeScript PWA may serve browser and installable mobile experiences.
+5. **Browser access:** React will communicate with the future API and not read the desktop SQLite file directly.
+6. **Mobile installation:** The PWA may support stock lookup and approved inventory workflows after synchronization and authentication are defined.
+7. **Synchronization:** The future design requires central records, audit-friendly immutable movements, conflict detection, and transaction-safe API operations.
+8. **SQLite migration:** Stable domain identifiers and repository protocols allow repository adapters to move to an API while preserving application service contracts.
+9. **Security:** The future backend must define users, roles, permissions, credential handling, and API authorization.
+10. **API boundaries:** Proposed boundaries include catalog, supplier, inventory movement, purchasing, sales, reporting, and configuration operations.
+
+No FastAPI, React PWA, native mobile application, synchronization service, or remote database is implemented in Phase 3.
+
 ## Dependencies
 
-- Runtime: PySide6, pinned in `requirements.txt`; UI is not yet implemented.
+- Runtime: PySide6, pinned in `requirements.txt`; the Phase 3 application shell is implemented.
 - Persistence: Python standard-library `sqlite3`.
 - Development/testing: pytest, pinned in `requirements-dev.txt`.
 
