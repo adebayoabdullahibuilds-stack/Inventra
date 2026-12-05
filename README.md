@@ -1,1 +1,54 @@
 # Inventra
+
+**Smarter Inventory. Better Business.**
+
+Inventra is a Windows desktop inventory management system built with Python, PySide6, and SQLite.
+Phase 3 provides the desktop application shell: a persistent Forest-themed sidebar and top bar,
+central page navigation, reusable widgets, and a database-backed overview dashboard. Master-data
+and transaction modules that have not yet been implemented remain clearly marked as placeholders.
+
+## Project documentation
+
+- [Project overview](docs/PROJECT_OVERVIEW.md)
+- [Technical audit](docs/TECHNICAL_AUDIT.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Feature requirements](docs/FEATURES.md)
+- [Implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md)
+- [Progress](docs/PROGRESS.md)
+- [Development standards](docs/DEVELOPMENT_STANDARDS.md)
+- [Database design](docs/DATABASE_DESIGN.md)
+
+## Setup
+
+Requires Python 3.12.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+For development and tests, install the pinned development requirements:
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m pytest
+```
+
+Initialize (or migrate) the application database:
+
+```powershell
+python -m inventra
+```
+
+This starts the PySide6 application shell. To use a temporary or isolated database location:
+
+```powershell
+$env:INVENTRA_DATA_DIR = "C:\Temp\Inventra"
+python -m inventra
+```
+
+The database and log are stored under `%LOCALAPPDATA%\Inventra\`. The current foundation does not
+create sample inventory data. Use `INVENTRA_DATA_DIR` to select an alternate data directory for
+development or testing. No `.env` file is required.
